@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   // Keep this token installed for ongoing Google Search Console verification.
   verification: {
-    google: "cJw8qkhsFRMzBzmBAPuvCHyEZCX4LILbwZsIRgGgYPs",
+    google: "DzrLMxm6Mtk4FToJOhVUnZQDFKXB72hJ3OAB07lORAE",
   },
   openGraph: {
     type: "website",
