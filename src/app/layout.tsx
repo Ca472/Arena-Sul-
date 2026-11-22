@@ -43,6 +43,10 @@ export const metadata: Metadata = {
     "eventos escolares",
   ],
   alternates: { canonical: "/" },
+  // Keep this token installed for ongoing Google Search Console verification.
+  verification: {
+    google: "cJw8qkhsFRMzBzmBAPuvCHyEZCX4LILbwZsIRgGgYPs",
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
