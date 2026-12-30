@@ -488,7 +488,7 @@ img {
   box-shadow: 0 30px 70px rgba(0, 10, 30, 0.38);
   opacity: 0;
   transform: translate3d(24px, 16px, 0) scale(0.97);
-  animation: heroSportSlide 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: heroSportSlide 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   animation-delay: var(--sport-delay);
   will-change: transform, opacity;
 }
@@ -502,12 +502,8 @@ img {
   --sport-delay: 3.55s;
 }
 
-.public-site .hero-sport-slide-beach-tennis {
+.public-site .hero-sport-slide-beach-tennis-wallacy {
   --sport-delay: 11.55s;
-}
-
-.public-site .hero-sport-slide-futevolei-wallacy {
-  --sport-delay: 15.55s;
 }
 
 .public-site .hero-sport-photo {
@@ -530,12 +526,8 @@ img {
   object-position: 50% 24%;
 }
 
-.public-site .hero-sport-slide-beach-tennis .hero-sport-photo {
-  object-position: 48% 54%;
-}
-
-.public-site .hero-sport-slide-futevolei-wallacy .hero-sport-photo {
-  object-position: 50% 50%;
+.public-site .hero-sport-slide-beach-tennis-wallacy .hero-sport-photo {
+  object-position: 50% 0%;
 }
 
 .public-site .hero-sport-slide::after {
@@ -558,7 +550,7 @@ img {
   color: white;
   opacity: 0;
   transform: translate3d(0, 16px, 0);
-  animation: heroSportCaption 20s ease-in-out infinite;
+  animation: heroSportCaption 16s ease-in-out infinite;
   animation-delay: var(--sport-delay);
 }
 
@@ -605,7 +597,7 @@ img {
   height: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.3);
-  animation: heroSportIndicator 20s ease-in-out infinite;
+  animation: heroSportIndicator 16s ease-in-out infinite;
   animation-delay: var(--sport-delay);
 }
 
@@ -625,10 +617,6 @@ img {
   --sport-delay: 11.55s;
 }
 
-.public-site .hero-sport-indicators span:nth-child(5) {
-  --sport-delay: 15.55s;
-}
-
 .public-site .hero-sports-static-label {
   display: none;
 }
@@ -639,13 +627,13 @@ img {
     transform: translate3d(24px, 16px, 0) scale(0.97);
   }
 
-  2.2%,
-  17.5% {
+  2.75%,
+  21.875% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 
-  22%,
+  27.5%,
   100% {
     opacity: 0;
     transform: translate3d(-20px, -8px, 0) scale(1.025);
@@ -658,13 +646,13 @@ img {
     transform: translate3d(0, 16px, 0);
   }
 
-  3.8%,
-  16.7% {
+  4.75%,
+  20.875% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 
-  20.5%,
+  25.625%,
   100% {
     opacity: 0;
     transform: translate3d(0, -8px, 0);
@@ -673,13 +661,13 @@ img {
 
 @keyframes heroSportIndicator {
   0%,
-  17.5% {
+  21.875% {
     width: 28px;
     background: var(--orange);
     opacity: 1;
   }
 
-  22%,
+  27.5%,
   100% {
     width: 18px;
     background: rgba(255, 255, 255, 0.3);

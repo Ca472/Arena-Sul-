@@ -15,7 +15,7 @@ import {
 test("registers every editable photo position exactly once", () => {
   const keys = SITE_MEDIA_DEFINITIONS.map(({ key }) => key);
 
-  assert.equal(keys.length, 20);
+  assert.equal(keys.length, 19);
   assert.equal(new Set(keys).size, keys.length);
   assert.deepEqual(
     new Set(SITE_MEDIA_DEFINITIONS.map(({ section }) => section)),
@@ -23,7 +23,7 @@ test("registers every editable photo position exactly once", () => {
   );
 });
 
-test("keeps the database slot constraint synchronized with the catalog", () => {
+test("keeps active photo positions accepted by the database slot constraint", () => {
   const migrationsDirectory = new URL(
     "../supabase/migrations/",
     import.meta.url,
@@ -45,7 +45,10 @@ test("keeps the database slot constraint synchronized with the catalog", () => {
   ].map(([match]) => match.slice(1, -1));
   const catalogSlots = SITE_MEDIA_DEFINITIONS.map(({ key }) => key);
 
-  assert.deepEqual(databaseSlots.sort(), [...catalogSlots].sort());
+  // Retired positions may remain stored so their history is preserved.
+  for (const slot of catalogSlots) {
+    assert.ok(databaseSlots.includes(slot), `database rejects active slot ${slot}`);
+  }
 });
 
 test("keeps the Structure gallery synchronized with its editable slots", () => {
@@ -89,6 +92,7 @@ test("accepts known overrides and ignores unknown database rows", () => {
       url: "https://example.supabase.co/storage/gett.jpg",
     },
     { slot: "not-a-real-slot", url: "https://example.com/ignored.jpg" },
+    { slot: "team-vinicius-alves", url: "https://example.com/retired.jpg" },
     { slot: "team-wallacy", url: "   " },
   ]);
 
@@ -98,11 +102,13 @@ test("accepts known overrides and ignores unknown database rows", () => {
   );
   assert.equal(
     resolved["team-wallacy"],
-    "/images/hero-futevolei-wallacy.jpg",
+    "/images/hero-beach-tennis-wallacy.png",
   );
   assert.equal(isSiteMediaSlot("team-gett-lima"), true);
   assert.equal(isSiteMediaSlot("structure-sand-courts-invitation"), true);
   assert.equal(isSiteMediaSlot("not-a-real-slot"), false);
+  assert.equal(isSiteMediaSlot("team-vinicius-alves"), false);
+  assert.equal(Object.hasOwn(resolved, "team-vinicius-alves"), false);
 });
 
 test("derives immutable file extensions from validated MIME types", () => {

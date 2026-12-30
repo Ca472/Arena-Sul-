@@ -63,18 +63,11 @@ const heroSports = [
     className: "hero-sport-slide hero-sport-slide-volleyball-athlete",
   },
   {
-    id: "beach-tennis",
+    id: "beach-tennis-wallacy",
     name: "Beach Tennis",
-    professor: "Profº Felipe Cursino",
-    imageSlot: "team-vinicius-alves",
-    className: "hero-sport-slide hero-sport-slide-beach-tennis",
-  },
-  {
-    id: "futevolei-wallacy",
-    name: "Futevôlei",
     professor: "Profº Wallacy",
     imageSlot: "team-wallacy",
-    className: "hero-sport-slide hero-sport-slide-futevolei-wallacy",
+    className: "hero-sport-slide hero-sport-slide-beach-tennis-wallacy",
   },
 ] as const;
 
@@ -191,7 +184,7 @@ export default async function Home() {
             <div
               className="hero-visual"
               role="img"
-              aria-label="Time Arena Sul: professores Júlio Neto, Gett Lima, Edson Junior, Felipe Cursino e Wallacy"
+              aria-label="Time Arena Sul: professores Júlio Neto, Gett Lima, Edson Junior e Wallacy"
             >
               <div className="hero-sun" aria-hidden="true" />
               <div className="hero-slash hero-slash-one" aria-hidden="true" />
